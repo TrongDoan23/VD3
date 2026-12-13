@@ -1,0 +1,17 @@
+* { box-sizing: border-box }
+body { margin: 0; font-family: Arial, sans-serif; background: #f5f7fb; color: #172033 }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 12px 24px; background: #172554; color: #fff }
+header a { color: #fff; text-decoration: none; font-weight: 700 }
+header form, td form { margin: 0; display: inline }
+.container { max-width: 1100px; margin: 24px auto; padding: 0 20px }
+.box { max-width: 460px; background: #fff; padding: 22px; border-radius: 12px }
+.box input:not([type=checkbox]), .box select, .box textarea { display: block; width: 100%; padding: 9px; margin: 4px 0 12px; border: 1px solid #cbd5e1; border-radius: 6px }
+button { padding: 8px 14px; border: 0; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer }
+.scroll { overflow-x: auto }
+table { width: 100%; border-collapse: collapse; background: #fff }
+th, td { padding: 9px; border-bottom: 1px solid #e2e8f0; text-align: left }
+p a { margin-right: 8px }
+.active { font-weight: 800 }
+.error { color: #b91c1c }
+.success { color: #166534 }
+footer { text-align: center; padding: 24px; color: #64748b }

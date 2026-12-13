@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout :: head('Đăng ký')}"></head>
+<body>
+<div th:replace="~{layouts/layout :: page(~{::main})}">
+<main class="container">
+<h1>Đăng ký</h1>
+<p class="success" th:if="${success}" th:text="${success}"></p>
+<form class="box" th:action="@{/register}" th:object="${registerDTO}" method="post">
+<p class="error" th:if="${#fields.hasAnyErrors()}" th:errors="*{all}"></p>
+<label>Username</label><input type="text" th:field="*{username}">
+<label>Email</label><input type="email" th:field="*{email}">
+<label>Họ tên</label><input type="text" th:field="*{fullName}">
+<label>Mật khẩu</label><input type="password" th:field="*{password}">
+<label>Nhập lại mật khẩu</label><input type="password" th:field="*{confirmPassword}">
+<button>Đăng ký</button>
+</form>
+</main>
+</div>
+</body>
+</html>

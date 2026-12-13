@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout :: head('Đăng nhập')}"></head>
+<body>
+<div th:replace="~{layouts/layout :: page(~{::main})}">
+<main class="container">
+<h1>Đăng nhập</h1>
+<p class="success" th:if="${success}" th:text="${success}"></p>
+<p class="error" th:if="${param.error}">Sai tài khoản, mật khẩu hoặc tài khoản chưa kích hoạt.</p>
+<form class="box" th:action="@{/login}" method="post">
+<label>Username</label><input name="username" required>
+<label>Mật khẩu</label><input type="password" name="password" required>
+<button>Đăng nhập</button>
+</form>
+<p><a th:href="@{/register}">Đăng ký</a> · <a th:href="@{/forgot-password}">Quên mật khẩu?</a></p>
+</main>
+</div>
+</body>
+</html>

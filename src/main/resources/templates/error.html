@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout :: head('Có lỗi xảy ra')}"></head>
+<body>
+<div th:replace="~{layouts/layout :: page(~{::main})}">
+<main class="container">
+<h1>Có lỗi xảy ra</h1>
+<p class="success" th:if="${success}" th:text="${success}"></p>
+<p class="error" th:text="${message ?: 'Không thể thực hiện yêu cầu.'}"></p>
+</main>
+</div>
+</body>
+</html>

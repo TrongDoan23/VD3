@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="header">
+<a th:href="@{/}">IOTSTAR SHOP</a>
+<a th:href="@{/products}">Products</a>
+<a th:if="${#authorization.expression('hasRole(''ADMIN'')')}" th:href="@{/users}">Users</a>
+<th:block th:if="${#authorization.expression('isAuthenticated()')}">
+<span th:text="${#authentication.name}"></span>
+<form th:action="@{/logout}" method="post"><button>Đăng xuất</button></form>
+</th:block>
+<a th:unless="${#authorization.expression('isAuthenticated()')}" th:href="@{/login}">Đăng nhập</a>
+</header>
+</body>
+</html>

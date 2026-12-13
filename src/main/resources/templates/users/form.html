@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout :: head('Thông tin User')}"></head>
+<body>
+<div th:replace="~{layouts/layout :: page(~{::main})}">
+<main class="container">
+<h1>Thông tin User</h1>
+<p class="success" th:if="${success}" th:text="${success}"></p>
+<form class="box" th:action="${mode == 'create'} ? @{/users/create} : @{/users/edit/{id}(id=${userDTO.id})}" th:object="${userDTO}" method="post">
+<p class="error" th:if="${#fields.hasAnyErrors()}" th:errors="*{all}"></p>
+<label>Username</label><input type="text" th:field="*{username}">
+<label>Email</label><input type="email" th:field="*{email}">
+<label>Họ tên</label><input type="text" th:field="*{fullName}">
+<label>Role</label><select th:field="*{roleName}"><option value="ROLE_USER">USER</option><option value="ROLE_ADMIN">ADMIN</option></select>
+<label><input type="checkbox" th:field="*{enabled}"> Kích hoạt</label>
+<button>Lưu</button>
+</form>
+</main>
+</div>
+</body>
+</html>

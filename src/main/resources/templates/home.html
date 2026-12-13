@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout :: head('Dashboard')}"></head>
+<body>
+<div th:replace="~{layouts/layout :: page(~{::main})}">
+<main class="container">
+<h1>Dashboard</h1>
+<p class="success" th:if="${success}" th:text="${success}"></p>
+<p>Tổng user: <b th:text="${userCount}"></b></p>
+<p>Tổng sản phẩm: <b th:text="${productCount}"></b></p>
+</main>
+</div>
+</body>
+</html>

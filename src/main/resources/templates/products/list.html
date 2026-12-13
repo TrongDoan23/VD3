@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout :: head('Quản lý Products')}"></head>
+<body>
+<div th:replace="~{layouts/layout :: page(~{::main})}">
+<main class="container">
+<h1>Quản lý Products</h1>
+<p class="success" th:if="${success}" th:text="${success}"></p>
+<form th:action="@{/products}" method="get"><input name="keyword" th:value="${keyword}" placeholder="Từ khóa"><button>Tìm</button></form>
+<p><a th:href="@{/products/create}">+ Thêm mới</a></p>
+<div class="scroll"><table>
+<tr><th>ID</th><th>Ảnh</th><th>Tên</th><th>Giá</th><th>Người tạo</th><th></th></tr>
+<tr th:each="x : ${products.content}"><td th:text="${x.id}"></td><td><img width="60" th:if="${x.imageUrl != null}" th:src="${#strings.substringBefore(x.imageUrl, '|')}" alt=""></td><td th:text="${x.name}"></td><td th:text="${x.price}"></td><td th:text="${x.username}"></td><td><th:block th:if="${x.username == #authentication.name or #authorization.expression('hasRole(''ADMIN'')')}"><a th:href="@{/products/edit/{id}(id=${x.id})}">Sửa</a><form th:action="@{/products/delete/{id}(id=${x.id})}" method="post" onsubmit="return confirm('Xóa?')"><button>Xóa</button></form></th:block></td></tr>
+</table></div>
+<p th:if="${products.empty}">Không có dữ liệu.</p>
+<p><a th:each="i : ${#numbers.sequence(0, products.totalPages - 1)}" th:if="${products.totalPages > 0}" th:href="@{/products(page=${i},size=${size},keyword=${keyword})}" th:text="${i + 1}" th:classappend="${i == products.number} ? 'active'"></a></p>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout :: head('Quản lý Users')}"></head>
+<body>
+<div th:replace="~{layouts/layout :: page(~{::main})}">
+<main class="container">
+<h1>Quản lý Users</h1>
+<p class="success" th:if="${success}" th:text="${success}"></p>
+<form th:action="@{/users}" method="get"><input name="keyword" th:value="${keyword}" placeholder="Từ khóa"><button>Tìm</button></form>
+<p><a th:href="@{/users/create}">+ Thêm mới</a></p>
+<div class="scroll"><table>
+<tr><th>ID</th><th>Username</th><th>Email</th><th>Họ tên</th><th>Role</th><th>Kích hoạt</th><th>Số SP</th><th></th></tr>
+<tr th:each="x : ${users.content}"><td th:text="${x.id}"></td><td th:text="${x.username}"></td><td th:text="${x.email}"></td><td th:text="${x.fullName}"></td><td th:text="${x.roleName}"></td><td th:text="${x.enabled}"></td><td th:text="${x.productCount}"></td><td><a th:href="@{/users/edit/{id}(id=${x.id})}">Sửa</a><form th:action="@{/users/delete/{id}(id=${x.id})}" method="post" onsubmit="return confirm('Xóa?')"><button>Xóa</button></form></td></tr>
+</table></div>
+<p th:if="${users.empty}">Không có dữ liệu.</p>
+<p><a th:each="i : ${#numbers.sequence(0, users.totalPages - 1)}" th:if="${users.totalPages > 0}" th:href="@{/users(page=${i},size=${size},keyword=${keyword})}" th:text="${i + 1}" th:classappend="${i == users.number} ? 'active'"></a></p>
+</main>
+</div>
+</body>
+</html>
